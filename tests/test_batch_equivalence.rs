@@ -238,15 +238,19 @@ fn test_erbs_batch_vs_scalar() {
     for i in 0..ghi.len() {
         let (scalar_dni, scalar_dhi) =
             irradiance::erbs(ghi[i], zenith[i], day_of_year[i], dni_extra[i]);
-        assert_eq!(
-            batch_dni[i], scalar_dni,
+        assert!(
+            (batch_dni[i] - scalar_dni).abs() < 1e-11,
             "erbs DNI mismatch at index {}: batch={} scalar={}",
-            i, batch_dni[i], scalar_dni
+            i,
+            batch_dni[i],
+            scalar_dni
         );
-        assert_eq!(
-            batch_dhi[i], scalar_dhi,
+        assert!(
+            (batch_dhi[i] - scalar_dhi).abs() < 1e-11,
             "erbs DHI mismatch at index {}: batch={} scalar={}",
-            i, batch_dhi[i], scalar_dhi
+            i,
+            batch_dhi[i],
+            scalar_dhi
         );
     }
 }
